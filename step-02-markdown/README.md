@@ -4,7 +4,7 @@
 
 Learn the simple language AI reads and writes. You turn Copperleaf's credit policy into one Markdown page, prove it matches the policy, and teach your Worker to write every summary that way.
 
-> 🍃 **Copperleaf's ask:** Copperleaf's credit policy is a long document that few people read to the end. Rosa wants a one-page version the team and the AI can both use, and proof that it says what the full policy says.
+> 🍃 **Copperleaf's ask:** Copperleaf's **credit policy** (its rules for customers who buy now and pay later) is a long document that few people read to the end. Your manager, Rosa, wants a one-page version the team and the AI can both use, and proof that it says what the full policy says.
 
 > ⏱️ **About 2 to 2½ hours**, including the reading. Good places to pause: after instruction 2 and after instruction 4. Your files stay in your folder.
 

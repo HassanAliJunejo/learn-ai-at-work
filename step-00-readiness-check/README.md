@@ -4,6 +4,31 @@
 
 Set up your accounts, your copy of the bootcamp and Claude, then take three short checks of the skills every step uses. New to AI? Do the README's [first 15 minutes with AI](../README.md#start-here-your-first-15-minutes-with-ai) first.
 
+## Meet Copperleaf, your practice company
+
+**What is it?** A made-up company that sells coffee, cups and cleaning supplies to cafés and hotels. It isn't an app, and there's nothing to install. It's a folder of files, already in your copy of the bootcamp.
+
+**Why is it here?** You learn to drive by driving, and you learn AI by doing real work with it. Real companies' files are private, so we made one up. You can make mistakes here safely.
+
+**What do I do there?** You're the new person in the finance office. Some customers haven't paid their bills. You use AI to help, and you check everything it does. **Rosa** is your manager, **Ben** contacts customers who pay late, and **Amira** owns the company.
+
+**Why do I need it?** The skill goes with you. Checking a list of bills is like checking students' marks, orders or a budget. You don't need to know accounting.
+
+**What will I do for Copperleaf in each step?**
+
+| Steps | Your work for Copperleaf |
+| --- | --- |
+| 1 and 2 | Find out why an AI got one of Copperleaf's rules wrong, then turn its long rule book into one clear page |
+| 3 and 4 | Match last week's payments to the right bills, then show Amira who still owes money |
+| 5 to 9 | Use AI safely for the team's regular work: reminders, letters, a summary for the bank and a month-end report |
+| 10 to 12 | Explain to Amira where AI is going, plan a job before you run it, and help Rosa decide about a customer who pays late |
+| 13 to 20 | Design an AI Worker that does part of this work every week: its job description, its instructions, its limits and its rules |
+| 21 to 23 | Run the AI Worker, write Copperleaf's rules for using AI, and find out why a run went wrong |
+| 24 | Prove one complete job, from start to finish |
+| 25 to 27 | Get ready for the exam |
+
+Every step starts with **🍃 Copperleaf's ask**: who needs your help, and why. Read it first.
+
 > 🍃 **Copperleaf's ask:** Copperleaf gives every new member of the finance team a day to set up their laptop and accounts before handing over real work. This step is that day.
 
 > 🎓 **Semester edition, class 1.** Before class: Part A's accounts and apps, A1 to A6 (about 1 hour). In class: A7 (or A9 on the free route), A7a, the three checks and Part C ([class 1 workspace](../docs/classes/class-01.md); [how the semester edition works](../docs/semester-edition.md)).
@@ -159,6 +184,8 @@ The Student Guide's [free route, step by step](../docs/student-guide.md#the-free
 
 **You're ready if you can** attach a file to a chat, and use a spreadsheet to show whether Claude's answer is right.
 
+**The file you'll use.** `copperleaf/invoices.csv` lists the bills Copperleaf has sent, one on each row. A bill is called an **invoice**. `C001` is one customer, a hotel group. `Open` means the bill isn't fully paid yet.
+
 **Test.** Start a new chat outside your project (**New chat** in the sidebar). Attach `copperleaf/invoices.csv` from your bootcamp folder, and paste:
 
 ```text
@@ -193,6 +220,8 @@ Customer C001 (Harbourline Hotels Group) has five open invoices, which add up to
 ### 2. Working with your project's coordinator
 
 **You're ready if you can** brief the main chat, find and answer the threads it starts, and have Claude show its plan before it starts.
+
+**The files you'll use.** `copperleaf/emails` holds four emails that customers sent to Copperleaf. `copperleaf/policies/credit-and-collections-policy.md` is Copperleaf's rule book for customers who buy now and pay later: when they must pay, and what happens if they don't.
 
 *On the free route, do the version at the end of this check.*
 
@@ -286,7 +315,8 @@ In a new thread called Step 00 notes: make a plan to create step-00-readiness-ch
 2. A table with one row for each of checks 1 and 2 in step-00-readiness-check/README.md, with the columns "Check", "Passed?" and "What I read". Ask me for each row; don't fill in anything I haven't told you.
 3. My checked total of customer C001's Open invoices from check 1. Ask me for it.
 4. Your answer from Part A about what you can do in this project (put it in this thread's brief), and which claim I checked.
-5. Last, ask me my three reflection questions, one at a time: what I learned, what was hard and how I got past it, and what I will learn next on my own. Write my answers in my own words under "Reflection".
+5. My answer, in my own words, under "Copperleaf": "What is Copperleaf, and what is your job there?" Ask me once. If I have misunderstood, put me right in one line and move on.
+6. Last, ask me my three reflection questions, one at a time: what I learned, what was hard and how I got past it, and what I will learn next on my own. Write my answers in my own words under "Reflection".
 Don't change README.md, and don't commit or push: I'll do that myself in GitHub Desktop.
 ```
 
@@ -411,7 +441,7 @@ From step 03 on, you ask for the [work-checker skill](../docs/work-checker.md) y
 
 - Your GitHub account, and your fork cloned to your computer
 - Your Claude project, linked to your folder with its instructions (professional route), and the two skills
-- `step-00-readiness-check/NOTES.md`: your route, your results, your checked C001 total for Step 01 and your reflection
+- `step-00-readiness-check/NOTES.md`: your route, your results, your checked C001 total for Step 01, what Copperleaf is in your own words, and your reflection
 
 ## Submission checklist
 

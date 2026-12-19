@@ -4,7 +4,7 @@
 
 Find out what an AI actually is, and why it can sound right and be wrong. You see the tokens it reads, ask Claude Copperleaf questions with and without the files and the web, watch a chat remember and a new one forget, log where each answer came from, name what went wrong with four properties, then choose which model to use for which job.
 
-> 🍃 **Copperleaf's ask:** Ben asked an AI when Copperleaf puts an account on hold, and it said "after 90 days". The policy says 60. Rosa wants to know how that happened, and how to stop it happening again.
+> 🍃 **Copperleaf's ask:** Ben, who contacts customers who pay late, asked an AI when Copperleaf puts a customer's account **on hold** (stops new deliveries because of unpaid bills). It said "after 90 days", but Copperleaf's policy, its rule book, says 60. Your manager, Rosa, wants to know how that happened, and how to stop it happening again.
 
 > ⏱️ **About 3 to 3½ hours**, including the reading. Good places to pause: after instruction 5, after instruction 7a, and after the checks. Your log stays in your folder, so you can stop at any of these and carry on later. The step uses about 20 short chats; on a lower plan, keep an eye on your usage.
 
