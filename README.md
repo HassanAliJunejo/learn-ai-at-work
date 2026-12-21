@@ -84,6 +84,14 @@ On the way you pass three finish lines, each a real place to stop with finished 
 
 **You learn by doing.** The book explains the ideas. This bootcamp is where you use them, on one company's real-looking work, in Claude. Every step ends with something you made, checked and kept.
 
+## Three layers of AI, and the next one: where this bootcamp fits
+
+As of December 2026, OpenAI and Anthropic ship the same three layers of AI product: **chat** (ChatGPT, Claude), **proactive** (OpenAI Dots, Claude Duet) and **hands-on** (OpenAI Skydive, Claude in Chrome). The fourth, **physical**, is our forecast for 2027 and beyond. These layers are the map that ties all the Panaversity bootcamps together, from using AI at work to building workers that run machines.
+
+<img src="assets/three-layers-here.png" alt="The Three Layers of AI, and the Next One, with Put AI Workers to Work marked: Use it on layer 1, Manage it on layer 2, Govern it on layer 3. From the top: layer 4, Physical, a forecast for 2027 and beyond, where AI runs machines, robots and devices and only a person restarts after a stop (Anthropic's Model Hardware Standard, in research preview); layer 3, Hands-on, where AI works a computer or browser signed in as you (OpenAI Skydive, Claude in Chrome); layer 2, Proactive, where AI comes to you first within standing rules you set (OpenAI Dots, Claude Duet); layer 1, Chat, where you ask or hand over a task (ChatGPT, Claude). A band at the foot: in every layer, people set the limits, AI acts within them, and people stay accountable." width="100%">
+
+**This bootcamp:** you **use** layer 1, chat, **manage** layer 2, work that runs without you, and **govern** layer 3 with the authority envelope, as the manager of AI Workers. The key difference: hands-on tools act **as you**; the AI Workers that businesses build act **as themselves**, with their own identity, written limits and a named owner. In every layer, people set the limits, AI acts within them, and people stay accountable. Read the full map in the book: [Three Layers and the Next One](https://agentfactory.panaversity.org/three-layers/).
+
 ## The big idea: outcome as a service
 
 Clients and employers don't pay for the software you use. They pay for work that is done, and done right. In a [short keynote](https://www.facebook.com/share/v/1FLUJtzSXp/) in December 2026, the innovation strategist Shawn Kanungo argued that customers want to pay for "outcomes," that software is going headless (you tell an AI agent the goal, and it uses the software for you), and that AI is moving from answering prompts to working "always on in the background." That is one speaker's view, not proof, but *The AI Agent Factory* makes [outcome as a service](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/#outcome-as-a-service-the-theme-of-this-book) its main theme.

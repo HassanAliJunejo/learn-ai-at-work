@@ -23,6 +23,7 @@ Quratulain finished a whole Panaversity bootcamp without paying for anything new
 - [The idea in one line](#the-idea-in-one-line)
 - [The six habits](#the-six-habits)
 - [The free tools](#the-free-tools)
+- [An optional agent: OpenCode with a free model](#an-optional-agent-opencode-with-a-free-model)
 - [Set up your free AI safely](#set-up-your-free-ai-safely)
 - [The loop for every step](#the-loop-for-every-step)
 - [What free costs you](#what-free-costs-you)
@@ -90,6 +91,31 @@ Free plans and free models change often. The numbers here are as of December 202
 | ChatGPT's free plan | Chats with file uploads, with a usage limit | [ChatGPT plans](https://chatgpt.com/pricing) | Switch to Claude until the limit resets |
 
 Write the date you checked, and anything that changed, in your Step 00 `NOTES.md`.
+
+## An optional agent: OpenCode with a free model
+
+*As of 20 December 2026. Free models, offers and prices change every few weeks, and we update this section when they do.*
+
+No step needs it, but some learners like an agent that works on the files in a folder on their own computer. OpenCode Desktop does that, with a free model, and needs no paid plan.
+
+**The free hosted route (easiest).**
+
+1. Download OpenCode Desktop: <https://opencode.ai/desktop>
+2. Open a folder in it and type `/models`.
+3. Choose **DeepSeek V4.1 Flash 1214 Free**. OpenCode lists it as free for a limited time, with zero retention and nothing used for training ([OpenCode Zen](https://opencode.ai/docs/zen/)).
+4. Point it at your files and tell it what you need.
+
+**The local route (full privacy).** For work that must never leave your laptop:
+
+1. Download Ollama: <https://ollama.com/download>
+2. In a terminal, run `ollama run muse-glimmer-1.5`. The download is about 19 GB. When the chat prompt appears, type `/bye` to leave it; Ollama keeps running in the background.
+3. In OpenCode, type `/models` and choose `ollama/muse-glimmer-1.5:30b`.
+
+Nothing you type leaves your computer, and after the download it works without internet. It needs a strong computer: Ollama says a 32 GB Mac or a 24 GB graphics card. On a 16 GB laptop, use the hosted route.
+
+**What it can and can't do.** OpenCode works on files. It can summarise reports, draft emails and memos, clean CSV data, compare documents, and make Word, Excel and PowerPoint files you open yourself or upload to Google Drive to edit as Docs, Sheets or Slides. It has no artifacts and no documents that update in the chat. Claude's free plan has both (artifacts, and Claude's own Docs, Sheets and Slides, per [Claude plans](https://claude.com/pricing)), so for this bootcamp's chats, the free plans of Claude and ChatGPT stay the main route.
+
+**How free compares with a paid model.** Claude Opus 5.5, the paid comparison, costs $4 per million input tokens and $20 per million output tokens ([Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)). On the vendors' own tests, the free hosted model comes close on much everyday work and the paid model still leads on long, hard tasks. Don't trust any table on its own: give a new model a job you have already done, whose right answer you know, and check its work against Copperleaf's files.
 
 ## Set up your free AI safely
 
@@ -229,7 +255,7 @@ What, why, and what I did instead.
 
 ## In this bootcamp
 
-**Your free agent.** The free plans of Claude and ChatGPT, in ordinary chats. Attach the files a step names (or a zip), and save what the AI makes into `work/` yourself, as Step 00 shows. A coding agent such as OpenCode is optional and not needed for any step.
+**Your free agent.** The free plans of Claude and ChatGPT, in ordinary chats. Attach the files a step names (or a zip), and save what the AI makes into `work/` yourself, as Step 00 shows. A coding agent such as OpenCode is optional and not needed for any step ([An optional agent](#an-optional-agent-opencode-with-a-free-model)).
 
 **Your checkers.** Copperleaf's own files and policy. Every figure the AI gives you must match the row it came from, and every decision must match the policy clause it relies on. Write a few pass-or-fail checks for each job before you ask for it, such as "every overdue amount matches `invoices.csv`", and run them yourself.
 
