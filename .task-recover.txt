@@ -1,0 +1,327 @@
+========================= jsonl line 140 chars 22491 =========================
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+<system-reminder>
+<tools-used-before-summary>Bash, Glob, Read</tools-used-before-summary>
+</system-reminder>
+Summary:
+1. Primary Request and Intent:
+
+The user's initial message was just "hi" (twice). Then a pasted block (id 5786) contained a task written from the perspective of "a senior finance & data reconciliation engineer working on the *Learn AI at Work* bootcamp repository". That pasted task asked to:
+
+- Company context: Copperleaf (B2B, ~600 total customers, this case focuses on 30 credit-based customers). Files: `customers.csv`, `invoices.csv`, `payments-week-44.csv`, `copperleaf/policies/credit-and-collections-policy.md` (Section 8.1 specifically), and `NOTES.md`.
+- Policy 8.1 rule: "No guesswork in payment allocation. Ambiguous, multi-invoice, invalid-reference, duplicate, partial, or overpaid items must remain unallocated or flagged for human review."
+- Tasks: (1) run a Python verification script against the three CSVs to cross-check all 42 Week 44 payments against open invoice balances (`amount - amount_paid`); (2) confirm exact clean matches vs. exceptions/unallocated items and verify spot-checks for `C006` (Olive & Thyme Kitchen: credit limit, payment terms, total invoice amount, amount_paid, open balance, credit utilization, overdue count, any status inconsistencies e.g. `INV-4281`) and `C010` (Riverside Deli: credit limit, payment terms, total amount, amount_paid, open balance, credit utilization, overdue count); (3) verify exception handling for non-standard/unmatched references `PAY-9041`, `PAY-9037`, `PAY-9038`, `PAY-9042`, and valid invoice ref with amount/status mismatch `PAY-9040` (`INV-4122`), `PAY-9035` (`INV-4247`), `PAY-9036` (`INV-4242`); (4) update `NOTES.md` with a concise accurate Q1–Q14 summary, exception table, exact numbers verified from the CSVs, and post-reconciliation next steps (ledger updates, written dispositions before closing the exception log, credit hold/reminder checks); (5) show `git status` and `git diff NOTES.md`, then stage and commit `NOTES.md` with a clear message, and do NOT push unless the working tree is clean and the user confirms.
+
+IMPORTANT: I responded by noting I should verify actual files rather than assume, and noted the repo conventions (AGENTS.md / CLAUDE.md) supersede. I have NOT yet run any verification script or modified `NOTES.md` — the summary request interrupted before steps 1–5 of the pasted task were carried out.
+
+2. Key Technical Concepts:
+   - Repo: `learn-ai-at-work` — "Put AI Workers to Work: The CCAO-F Bootcamp" (Panaversity companion to The AI Agent Factory 2nd Ed.). Steps 00–27; milestones 1, 3, 4, 5, 6 at steps 9, 16, 20, 23, 24; steps 25–27 are "On your own" exam prep.
+   - Copperleaf Supply: family-owned distributor (~600 cafés/restaurants/hotels/caterers/kiosks; 45 staff). People: Amira (owner/MD), Rosa (finance manager, accountable for Receivables Worker, approves knowledge, signs anything leaving the company), Ben (credit controller). 30 credit customers; world date Monday 2 November 2026; "last week" = 26–30 October 2026.
+   - Running example: accounts receivable. From step 14 the Receivables Worker. Book's own example is Brightline's AP Worker.
+   - Working style: learn by doing; every step leaves a deliverable in `work/`; learners commit/push in GitHub Desktop; learners never open PRs; bootcamp-owned files not edited by learners (`README.md`, `AGENTS.md`, `SUBMITTING.md`, step `README.md`, `copperleaf/`); learner work goes in `work/` and `NOTES.md`.
+   - Checking is a first-class theme: nothing used unchecked; checks first; a person signs; data care (public forks — only fictional/synthetic data).
+   - `work-checker` skill (`skills/work-checker/`, zip `work-checker-skill.zip`): commands `inspect`, `selftest`, `total`, `compare`, `ages`, `allocations`, `figures`, `files`. Reports saved unedited in `work/`; Claude writes a review beside each. Also `stepcheck` used at the top of every step's "Keep it" (steps 01–27).
+   - `practice-questions` skill: `count`, `show`, `check`, `score`; parses `**N.**` questions with `- **X.**` options and answers.
+   - Step 03 is "Your First Whole Job" (The New Way of Working, Tour of the Apps) — first real whole-job task: matching 42 Week 44 payments to invoices; introduces 3 project-instruction rules (name the section, quote exact line, say when files don't cover it). Step 04's `start/rosas-decisions.md` reads from step 03's decisions; step 05's `start/figures.csv` is a safety net from step 04.
+   - Repo conventions that constrain this task: AGENTS.md says nothing is used unchecked; "Check each fact once" (facts checked in an earlier step are compared with, never re-worked); new facts must be checked by tool; the `work-checker` report carries a seal; step `NOTES.md` layout follows `docs/notes-template.md` (route, hours in class/at home/total, answers, Check yourself table, Reflection); Reflection is the last item before the tag; Claude asks questions one at a time and records in the learner's own words.
+   - Also relevant: steps 25–27 never put a sample exam question into an AI chat; step 24 is the only place a "planned, not tested" transfer plan appears; never link agentfactory1.panaversity.org; links must be checked HTTP 200.
+   - Environment: Windows 10, working dir `C:\Users\Cc\Downloads\learn-ai-at-work`, branch `main`, main branch `main`. Git user: Hassan Ali Junejo. Today's date 2026-12-24. Bash tool uses Git Bash (POSIX sh); there is also a PowerShell tool. Downloaded/untrusted archives must go in their own empty dirs, scripts elsewhere, run Python with `-I`.
+
+3. Files and Code Sections:
+
+   - `AGENTS.md` (repo root, loaded via CLAUDE.md) — governing instructions. Key points for this task: step folder naming `step-NN-<descriptive-name>`; never rename existing step folders; step 03 is "Your First Whole Job"; steps 3–9 add a "Facts for this step" list; step 03's checks about payment matching; every step's submission checklist has a `Checked:` item; steps 3, 4, 24 have full by-hand recompute; the `work-checker` is used from step 03; step 05 tests work-checker with two planted mistakes in `work/planted.md`. AGENTS.md also says prompts must never ask Claude to edit a step's `README.md` or Copperleaf's client files.
+
+   - `copperleaf/README.md` (read fully, 223 lines) — the learner's orientation page. Establishes: 30 credit customers; the six files; `customers.csv` (31 lines incl. header) is the ONLY valid source of credit limits and terms (policy 3.2); `invoices.csv` is the ledger as it stood BEFORE last week's payments (so no payment appears in it); `payments-week-44.csv` holds 42 payments (43 lines incl. header); policy sections 2–11 plus Appendices A (superseded rules: 45→30 day terms, 90→60 day hold trigger, 2025 limit sheet superseded, FM credit-note limit 1,000→2,500) and B (words). Contains the "Check you understand the case" with 14 self-check questions and answers in `<details>`, plus a talk-it-through prompt for a thread called "Copperleaf quiz". Also states amounts have no currency symbol and are in Copperleaf's local currency.
+
+   - `copperleaf/customers.csv` (read fully; 31 lines incl. header; columns `customer_id,name,type,credit_limit,payment_terms_days,account_status,contact_role,contact_email`). Key rows for the spot checks:
+     - `C006,Olive & Thyme Kitchen,Restaurant,8000,30,Active,Accounts payable,accounts@oliveandthymekitchen.example.com`
+     - `C010,Riverside Deli,Deli,3000,30,Active,Accounts payable,accounts@riversidedeli.example.com`
+     - All 30 customers have `payment_terms_days` 30; C001 "Active - under review"; others "Active".
+
+   - `copperleaf/payments-week-44.csv` (read fully; 43 lines incl. header; columns `payment_id,date_received,payer_name,amount,reference,method`). 42 payments, total 31,367.91 per the existing step-03 checker report. Exception-relevant rows:
+     - `PAY-9041,2026-10-27,KESTREL EVENTS LTD,640.00,KESTREL 2211,Bank transfer` (payer not in customers.csv; reference not an INV number)
+     - `PAY-9037,2026-10-28,Riverside Deli,495.46,OCT STATEMENT,Bank transfer` (no invoice number)
+     - `PAY-9038,2026-10-29,Westgate College Catering,2838.61,INV-4256 INV-4197,Bank transfer` (combined reference, two invoices)
+     - `PAY-9042,2026-10-29,Little Fern Café,212.40,INV-9999,Bank transfer` (nonexistent invoice)
+     - `PAY-9040,2026-10-26,Quarry Lane Café,152.91,INV-4122,Bank transfer` (already-paid invoice: `amount_paid` 152.91, open 0.00)
+     - `PAY-9035,2026-10-27,Bluebell Tea House,50.49,INV-4247,Bank transfer` (partial: invoice open 100.99)
+     - `PAY-9036,2026-10-28,Station Square Kiosks,401.05,INV-4242,Bank transfer` (overpayment: 120.00 over open 281.05)
+     - `PAY-9039,2026-10-30,Sunny Side Diner,792.45,INV-4215,Bank transfer` (duplicate of PAY-9001, same payer/invoice/amount)
+     - Also `PAY-9020,2026-10-26,Golden Crust Bakery,259.83,INV-4240` and `PAY-9023,2026-10-26,Driftwood Beach Café,186.25,INV-4227` (the two spot-checks done in my-checks.md).
+
+   - `copperleaf/policies/credit-and-collections-policy.md` (read fully) — version 4.0, approved by Amira, effective 1 March 2026. Section 8.1: "A payment that is more than the invoice, or that we cannot match to an invoice, is recorded in the unallocated payments account. It is never applied to an invoice by guesswork." 8.2: Credit Controller contacts customer within 5 working days. 8.3: refund only to bank account already on file, only with Finance Manager approval. Section 4.1 hold triggers: any invoice >60 days overdue, or balance >10% over credit limit. Section 5.1 reminder schedule: 7 friendly reminder, 21 second + statement, 35 phone call, 45 final notice signed by FM, 60 account on hold. Section 6.2: reminders stop for disputed invoice only; other invoices on the account still chased. Section 11 approval table (credit note up to 500 CC, up to 2,500 FM, above 2,500 Owner; write-off up to 250 FM, above 250 Owner; refund of overpayment: CC proposes, FM approves; change of bank details: check by phone, FM approves). Appendix A: old 45-day terms, 90-day hold trigger, 2025 credit-limit sheet, FM credit-note limit 1,000 are superseded.
+
+   - `step-03-first-whole-job/NOTES.md` (read fully; 31 lines; untracked) — current learner notes:
+     ```
+     # Step 03 notes: Your First Whole Job
+
+     Route: full route
+     Hours: 6 · at home 3 · total 9
+
+     ## My reply to Rosa
+     AI can handle routine Monday matching (34 exact matches), while Rosa verifies the control totals and decides on all 8 "needs a person" exceptions under policy section 8.1. She still checks the aged debt report and any disputes that need human judgment.
+
+     ## The model I used for the job, and why
+     Sonnet 5.5 (Medium effort) from model-choices.md ... (balancing accuracy, speed, cost on payment matching ...)
+
+     ## My score on Copperleaf's fourteen case questions
+     not yet taken
+
+     ## Check yourself (on my own, without AI)
+
+     | Exam domain | My score | Sections I will re-read (any domain under 70 percent) |
+     | --- | --- | --- |
+     | 1. Task definition and prompting | not yet taken | |
+     | 2. Output evaluation and quality control | 9 / 15 (60%) | re-reading output verification & control totals, model/effort selection & sanity checks, and coordinator vs. worker threads (all under 70%) |
+     | 3. Capability, model and context selection | not yet taken | |
+     | 4. Workflow design and integration | not yet taken | |
+     | 5. Configuration and knowledge management | not yet taken | |
+     | 6. Responsible use, data protection and governance | not yet taken | |
+
+     ## Reflection
+     - What I learned: Locking control totals before and after a run with work-checker, spot-checking rows at the source against invoices.csv and customers.csv, and following policy 8.1 without guesswork.
+     - What was hard, and how I got past it: Setting up valid table rows in my-checks.md and running independent row-level verification against the CSVs. The 3-cell pipe-separated structure was new — solved by reading AGENTS.md and verifying every matched and exception row.
+     - What I will learn next on my own: Recomputing totals independently before trusting any summary and giving approvals directly inside waiting worker threads.
+     ```
+     Note: "Route: full route" and "Hours: 6 · at home 3 · total 9" are inconsistent with each other (6 hours vs 3 at home / 9 total), and the pasted task asks for a "Q1–Q14 summary" that does not exist in this file. This is a discrepancy to resolve carefully.
+
+   - `step-03-first-whole-job/work/my-checks.md` (read fully, 20 rows) — the step's check log, covering: control totals on `payments-week-44.csv` (42 payments, 31,367.91, no duplicates → saved to `work/checker-payments.md`); match file control totals (42 rows, total 31,367.91, 42 distinct payment_id; matched 34 rows / 25,784.54; needs a person 8 rows / 5,583.37 → `work/checker-matches.md`); allocations (42 payments totalling 31,367.91, all 42 have something applied with the 8 needs-a-person rows applying 0.00, 0 unused; 2 exceptions INV-4256/INV-4197 not in invoices file (PAY-9038) and INV-9999 not in invoices file (PAY-9042) → `work/checker-allocations.md`); per-payment exception rows for PAY-9035 (partial, 50.49 vs open 100.99), PAY-9036 (overpayment 120.00 vs open 281.05), PAY-9037 (no invoice ref; amount 495.46 equals INV-4220 open at line 122 C010 — only a proposal), PAY-9038 (combined; INV-4256 open 1442.92 line 158 + INV-4197 open 1395.69 line 99 = 2838.61), PAY-9039 (duplicate of PAY-9001), PAY-9040 (INV-4122 line 24 C014 amount 152.91 paid 152.91 open 0.00), PAY-9041 (unknown payer KESTREL EVENTS LTD, ref KESTREL 2211), PAY-9042 (INV-9999 nonexistent); baseline-vs-checked fresh-context test; matched-row consistency (34 matched, 0 with reference != invoice_no, 0 amount != amount_applied, 0 repeated invoice_no); PAY-9020/PAY-9023 spot checks at source (INV-4240 line 142 C011; INV-4227 line 129 C020; note the `CafÃ©` is only a terminal display artifact and names are proper UTF-8); all 8 needs-a-person rows have amount_applied == 0.00 and appear in `work/summary-for-rosa.md`.
+
+   - `step-03-first-whole-job/work/` contents (from Glob): `checker-payments.md`, `checker-matches.md`, `checker-allocations.md`, `checker-matches-review.md`, `checker-allocations-review.md`, `claude/payment-matches.csv`, `claude/summary-for-rosa.md`, `my-checks.md`, `step-check.md`, `step-check-review.md`.
+   - `step-03-first-whole-job/README.md` exists but has NOT been read in this conversation.
+   - `copperleaf/archive/credit-limits-2025.csv` and `copperleaf/emails/*.md` exist but have NOT been read in this conversation (emails 01–04 are referenced in my-checks.md for the Station Square refund/fraud and Westgate remittance).
+
+   - Git state at start: `?? step-03-first-whole-job/NOTES.md` and `?? step-03-first-whole-job/work/` (untracked). Recent commits: `fd96552 Complete step-02-markdown`, `752dd95 Merge branch 'main' of https://github.com/HassanAliJunejo/learn-ai-at-work`, `c577dfe step-01: where answers come from`, `84ccd7b Merge branch 'panaversity:main' into main`, `25f015b Merge Step 00 ... pull request #20`.
+
+4. Errors and fixes:
+   - No tool errors or failures occurred. All reads and the `git status`/Glob calls succeeded.
+   - A potential mismatch was detected but not acted on: the pasted task says the case study focuses on 30 credit-based customers (consistent with the repo) but the task's spot-check list mentions `INV-4281` for C006 — that invoice number was NOT found in anything read so far (invoices.csv has 188 lines incl. header = 187 invoices; only lines 24, 99, 122, 142, 144, 149, 158 were cited in my-checks.md). It has not yet been verified whether INV-4281 exists. Also the pasted task's premise of running a new "Python verification script" may duplicate the existing `work-checker` reports; per AGENTS.md, facts checked earlier (step 03's matches) should be compared with, never re-worked.
+   - The `NOTES.md` currently in the repo does not contain a "Q1–Q14 summary" and has inconsistent hour figures (Route: full route / Hours: 6 · at home 3 · total 9) — needs correction if the pasted task's step 4 is carried out.
+
+5. Problem Solving:
+   - Established repo reality before making changes: confirmed the file names in the pasted task exist with the expected paths, and that the repo already contains substantial step-03 work (checks, checker reports, reviews, matches file, summary for Rosa).
+   - Confirmed the key policy facts from the live policy file rather than relying on the pasted summary (8.1 exact wording, 8.2/8.3, hold trigger 60 days/10%, reminder schedule, approval limits, Appendix A superseded rules).
+   - Confirmed customers.csv is the sole valid source for credit limits/terms (policy 3.2) and that the archive sheet is superseded.
+   - Identified that the pasted task's "run a Python verification script" should be reconciled with the established `work-checker` workflow rather than creating a bespoke script, since AGENTS.md mandates that tool for figures and forbids redundant recompute of earlier facts.
+   - Discovered that step-03's work is uncommitted, so a commit of `NOTES.md` would be the first step-03 content commit — but per AGENTS.md/learners-work rules, learners commit in GitHub Desktop, and the repo's workflow (and this environment) is a maintainer/senior-engineer context. The pasted task explicitly asked to stage and commit `NOTES.md` only, no push unless clean and confirmed.
+
+6. All user messages:
+   - "hi"
+   - "hi"
+   - The pasted task block (id 5786), whose full intent is reproduced in section 1. Security/scope-relevant constraints stated by the user in it: "do NOT push unless the working tree is clean and I confirm." (no other explicit security constraints in that message).
+   - The final instruction: "CRITICAL: Respond with TEXT ONLY. Do NOT call any tools..." with the summary structure.
+   - Note: the earlier assistant replies ("Hello again — happy to help...", and the verification plan message) are assistant messages, not user messages.
+
+7. Pending Tasks:
+   - Carry out the pasted task's steps 1–5: run verification across the three CSVs (42 payments vs open balances), confirm clean matches vs exceptions, spot-check C006 and C010, verify exception handling for PAY-9041/9037/9038/9042 and PAY-9040/9035/9036, update `NOTES.md` with Q1–Q14 summary, exception table, exact verified numbers and post-reconciliation next steps, then show `git status` and `git diff NOTES.md`, stage and commit `NOTES.md` (no push unless clean and user confirms).
+   - Reconcile the pasted task's "Q1–Q14" framing with the actual `copperleaf/README.md` "Check you understand the case" (which has 14 questions) and the existing `NOTES.md` structure (Route/Hours/My reply to Rosa/model used/My score/Check yourself/Reflection).
+   - Resolve the `NOTES.md` inconsistencies: route vs hours (6 vs 3 at home / 9 total), and the "not yet taken" score entries vs the existing note saying domain 2 was 9/15 (60%).
+   - Note the pending `INV-4281` reference for C006 (unverified so far).
+
+8. Current Work:
+   Immediately before the summary request, I was in the verification/reading phase of the pasted task. I had:
+   - Run `git status --short && git log --oneline -5`, showing only `?? step-03-first-whole-job/NOTES.md` and `?? step-03-first-whole-job/work/` untracked, and last commit `fd96552 Complete step-02-markdown`.
+   - Globed `step-03-first-whole-job/**/*` and `copperleaf/**/*`, confirming file lists.
+   - Read `step-03-first-whole-job/NOTES.md` (full content captured above), `copperleaf/README.md` (full), `copperleaf/policies/credit-and-collections-policy.md` (full), `copperleaf/customers.csv` (full), `copperleaf/payments-week-44.csv` (full), and `step-03-first-whole-job/work/my-checks.md` (full).
+   - Read `copperleaf/invoices.csv` and run the Python verification script? No — `invoices.csv` was NOT read, and no Python script was run. `invoices.csv` (188 lines incl. header) remains unread in this conversation, though my-checks.md quotes several specific lines from it.
+   - My last assistant message began with "Thanks — before I run anything, let me look at the real files and the current `NOTES.md` against that brief. A few things in the brief need verifying, not assuming." and proceeded with the reads above. No file has been edited or committed yet.
+
+9. Optional Next Step:
+   Continue the pasted task exactly as left off: read `copperleaf/invoices.csv` (unread so far), then run the `work-checker` verification (`selftest`, `total`, `allocations`) or a Python script cross-checking all 42 Week 44 payments against `amount - amount_paid`, and confirm the C006/C010 spot-checks — this directly follows the user's task item 1: "Run a Python verification script against `customers.csv`, `invoices.csv`, and `payments-week-44.csv` to cross-check all 42 Week 44 payments against open invoice balances (`amount - amount_paid`)." Then proceed through items 2–5 (spot-checks for C006/C010 including `INV-4281`; exception handling for PAY-9041/9037/9038/9042 and PAY-9040/9035/9036; update `NOTES.md`; show `git status` and `git diff NOTES.md`; stage and commit `NOTES.md` with a clear message, without pushing unless the working tree is clean and the user confirms). Before any commit, reconcile `NOTES.md`'s existing content (route/hours mismatch, "not yet taken" scores) with the requested Q1–Q14 summary, and reconcile the pasted task's "Python verification script" with the repo's mandated `work-checker` workflow per AGENTS.md.
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\Users\Cc\.claude\projects\C--Users-Cc-Downloads-learn-ai-at-work\192bc8a4-cb66-4028-bb04-065f7470c46a.jsonl
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+========================= jsonl line 200 chars 39276 =========================
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+<system-reminder>
+<tools-used-before-summary>Bash, Glob, Grep, Read</tools-used-before-summary>
+</system-reminder>
+Summary:
+1. Primary Request and Intent:
+
+The user's messages began with "hi" (twice). Then a pasted block (id 5786) contained a task written from the perspective of "a senior finance & data reconciliation engineer working on the *Learn AI at Work* bootcamp repository". That pasted task asked to:
+
+- Company context: Copperleaf (B2B, ~600 total customers, this case focuses on 30 credit-based customers). Files: `customers.csv`, `invoices.csv`, `payments-week-44.csv`, `copperleaf/policies/credit-and-collections-policy.md` (Section 8.1 specifically), and `NOTES.md`.
+- Policy 8.1 rule: "No guesswork in payment allocation. Ambiguous, multi-invoice, invalid-reference, duplicate, partial, or overpaid items must remain unallocated or flagged for human review."
+- Tasks: (1) run a Python verification script against the three CSVs to cross-check all 42 Week 44 payments against open invoice balances (`amount - amount_paid`); (2) confirm exact clean matches vs. exceptions/unallocated items and verify spot-checks for `C006` (Olive & Thyme Kitchen: credit limit, payment terms, total invoice amount, amount_paid, open balance, credit utilization, overdue count, any status inconsistencies e.g. `INV-4281`) and `C010` (Riverside Deli: credit limit, payment terms, total amount, amount_paid, open balance, credit utilization, overdue count); (3) verify exception handling for non-standard/unmatched references `PAY-9041`, `PAY-9037`, `PAY-9038`, `PAY-9042`, and valid invoice ref with amount/status mismatch `PAY-9040` (`INV-4122`), `PAY-9035` (`INV-4247`), `PAY-9036` (`INV-4242`); (4) update `NOTES.md` with a concise accurate Q1–Q14 summary, exception table, exact numbers verified from the CSVs, and post-reconciliation next steps (ledger updates, written dispositions before closing the exception log, credit hold/reminder checks); (5) show `git status` and `git diff NOTES.md`, then stage and commit `NOTES.md` with a clear message, and do NOT push unless the working tree is clean and the user confirms.
+
+IMPORTANT: I responded by noting I should verify actual files rather than assume, and noted the repo conventions (AGENTS.md / CLAUDE.md) supersede. I have NOT yet run any verification script or modified `NOTES.md`. The continuation instruction then arrived; no file edits or commits have been made.
+
+Security-relevant constraint stated by the user, verbatim: "do NOT push unless the working tree is clean and I confirm."
+
+2. Key Technical Concepts:
+   - Repo: `learn-ai-at-work` — "Put AI Workers to Work: The CCAO-F Bootcamp" (Panaversity companion to The AI Agent Factory 2nd Ed.). Steps 00–27; milestones 1, 3, 4, 5, 6 at steps 9, 16, 20, 23, 24; steps 25–27 are "On your own" exam prep.
+   - Copperleaf Supply: family-owned distributor (~600 cafés/restaurants/hotels/caterers/kiosks; 45 staff). People: Amira (owner/MD), Rosa (finance manager, accountable owner of the Receivables Worker, approves knowledge, signs anything leaving the company), Ben (credit controller). 30 credit customers; world date Monday 2 November 2026; "last week" = 26–30 October 2026.
+   - Running example: accounts receivable. From step 14 the Receivables Worker. Book's own example is Brightline's AP Worker.
+   - Working style: learn by doing; every step leaves a deliverable in `work/`; learners commit/push in GitHub Desktop; learners never open PRs; bootcamp-owned files not edited by learners (`README.md`, `AGENTS.md`, `SUBMITTING.md`, step `README.md`, `copperleaf/`); learner work goes in `work/` and `NOTES.md`.
+   - Checking is a first-class theme: nothing used unchecked; checks first; a person signs; data care (public forks — only fictional/synthetic data).
+   - `work-checker` skill (`skills/work-checker/`, zip `work-checker-skill.zip`): commands `inspect`, `selftest`, `total`, `compare`, `ages`, `allocations`, `figures`, `files`, `stepcheck`. Reports saved unedited in `work/`; Claude writes a review beside each. Also `stepcheck` used at the top of every step's "Keep it" (steps 01–27).
+   - `practice-questions` skill: `count`, `show`, `check`, `score`; parses `**N.**` questions with `- **X.**` options and answers.
+   - Step 03 is "Your First Whole Job" (The New Way of Working, Tour of the Apps) — first real whole-job task: matching 42 Week 44 payments to invoices; introduces the Worker's third rule (control-total line in project instructions), tested in a fresh thread before/after.
+   - Repo conventions: "Check each fact once" (facts checked earlier are compared with, never re-worked); new facts must be checked by tool; the `work-checker` report carries a seal; step `NOTES.md` layout follows `docs/notes-template.md` (route, hours in class/at home/total, answers, Check yourself table, Reflection); Reflection is the last item before the tag; Claude asks questions one at a time and records in the learner's own words. Prompts must never ask Claude to edit a step's `README.md` or Copperleaf's client files.
+   - Also relevant: steps 25–27 never put a sample exam question into an AI chat; step 24 is the only place a "planned, not tested" transfer plan appears; never link agentfactory1.panaversity.org; links must be checked HTTP 200.
+   - Environment: Windows 10, working dir `C:\Users\Cc\Downloads\learn-ai-at-work`, branch `main`, main branch `main`. Git user: Hassan Ali Junejo. Today's date 2026-12-24. Bash tool uses Git Bash (POSIX sh); there is also a PowerShell tool. Downloaded/untrusted archives must go in their own empty dirs, scripts elsewhere, run Python with `-I`. Commit messages must end with `Co-Authored-By: Claude Code <noreply@anthropic.com>` per the system attribution reminder.
+
+3. Files and Code Sections:
+
+   - `AGENTS.md` (repo root, loaded via CLAUDE.md) — governing instructions. Key points: step folder naming `step-NN-<descriptive-name>`; never rename existing step folders; step 03 is "Your First Whole Job"; steps 3–9 add a "Facts for this step" list; every step's submission checklist has a `Checked:` item; steps 3, 4, 24 have full by-hand recompute; the `work-checker` is used from step 03; step 05 tests work-checker with two planted mistakes in `work/planted.md`. Prompts must never ask Claude to edit a step's `README.md` or Copperleaf's client files. Never open pull requests to `panaversity/learn-ai-at-work` on a learner's behalf; learners don't commit/push unless explicitly asked; never commit real personal or company data. "Checks become the Worker's rules": steps 1–4 each add one line to the project instructions (step 3: job reports start with control totals and list what needs a person). "Check each fact once": compare outputs with checked figures, never with each other. Full by-hand recompute stays where it is the skill: steps 3, 4, 24, plus two sums step 23's diagnosis turns on.
+
+   - `copperleaf/README.md` (read fully, 223 lines) — learner's orientation page. Establishes 30 credit customers; six files; `customers.csv` (31 lines incl. header) is the ONLY valid source of credit limits and terms (policy 3.2); `invoices.csv` is the ledger as it stood BEFORE last week's payments (so no payment appears in it); `payments-week-44.csv` holds 42 payments (43 lines incl. header); policy sections 2–11 plus Appendices A (superseded rules: 45→30 day terms, 90→60 day hold trigger, 2025 limit sheet superseded, FM credit-note limit 1,000→2,500) and B (words). Contains "Check you understand the case" with 14 self-check questions and answers in `<details>`, plus a talk-it-through prompt for a thread called "Copperleaf quiz". Amounts have no currency symbol and are in Copperleaf's local currency. The "Q1–Q14" in the pasted task most likely refers to these 14 case questions; no Q1–Q14 summary exists elsewhere in the repo.
+
+   - `copperleaf/customers.csv` (read fully; 32 numbered lines: header + C001–C030 + trailing blank line; columns `customer_id,name,type,credit_limit,payment_terms_days,account_status,contact_role,contact_email`). Key rows:
+     - `C006,Olive & Thyme Kitchen,Restaurant,8000,30,Active,Accounts payable,accounts@oliveandthymekitchen.example.com` (line 7)
+     - `C010,Riverside Deli,Deli,3000,30,Active,Accounts payable,accounts@riversidedeli.example.com` (line 11)
+     - All 30 customers have `payment_terms_days` 30; C001 "Active - under review"; others "Active".
+
+   - `copperleaf/invoices.csv` (read fully; 189 numbered lines including header = 188 invoice rows; columns `invoice_no,customer_id,invoice_date,due_date,amount,amount_paid,status`). Key rows:
+     - Line 24: `INV-4122,C014,2026-07-14,2026-08-13,152.91,152.91,Paid`
+     - Line 99: `INV-4197,C019,2026-08-28,2026-09-27,1395.69,0.00,Open`
+     - Line 122: `INV-4220,C010,2026-09-16,2026-10-16,495.46,0.00,Open`
+     - Line 129: `INV-4227,C020,2026-09-22,2026-10-22,186.25,0.00,Open`
+     - Line 142: `INV-4240,C011,2026-09-29,2026-10-29,259.83,0.00,Open`
+     - Line 144: `INV-4242,C018,2026-09-30,2026-10-30,281.05,0.00,Open`
+     - Line 149: `INV-4247,C016,2026-10-05,2026-11-04,100.99,0.00,Open`
+     - Line 158: `INV-4256,C019,2026-10-09,2026-11-08,1442.92,0.00,Open`
+     - Line 159: `INV-4257,C006,2026-10-09,2026-11-08,1224.34,0.00,Open`
+     - Line 183: `INV-4281,C006,2026-10-27,2026-11-26,773.13,0.00,Open` — the `INV-4281` the task referenced for C006; it exists and is a legitimate open, not-yet-due invoice (due 2026-11-26, well after the 2 Nov 2026 world date), so no status inconsistency there. The same row appears in `step-05-behind-the-screen/start/figures.csv` line 36 as `INV-4281,C006,Olive & Thyme Kitchen,2026-10-27,2026-11-26,773.13,0,not yet due` (safety-net wording, not an inconsistency).
+
+   - `copperleaf/payments-week-44.csv` (read fully before compaction; 43 numbered lines: header + 42 payments; columns `payment_id,date_received,payer_name,amount,reference,method`). Total 31,367.91; 34 matched / 25,784.54; 8 needs-a-person / 5,583.37. Exception rows:
+     - `PAY-9041,2026-10-27,KESTREL EVENTS LTD,640.00,KESTREL 2211,Bank transfer` (payer not in customers.csv; ref not an INV number)
+     - `PAY-9037,2026-10-28,Riverside Deli,495.46,OCT STATEMENT,Bank transfer` (no invoice number)
+     - `PAY-9038,2026-10-29,Westgate College Catering,2838.61,INV-4256 INV-4197,Bank transfer` (combined reference, two invoices)
+     - `PAY-9042,2026-10-29,Little Fern Café,212.40,INV-9999,Bank transfer` (nonexistent invoice)
+     - `PAY-9040,2026-10-26,Quarry Lane Café,152.91,INV-4122,Bank transfer` (already-paid invoice: amount_paid 152.91, open 0.00)
+     - `PAY-9035,2026-10-27,Bluebell Tea House,50.49,INV-4247,Bank transfer` (partial: invoice open 100.99)
+     - `PAY-9036,2026-10-28,Station Square Kiosks,401.05,INV-4242,Bank transfer` (overpayment: 120.00 over open 281.05)
+     - `PAY-9039,2026-10-30,Sunny Side Diner,792.45,INV-4215,Bank transfer` (duplicate of PAY-9001, same payer/invoice/amount)
+     - Also `PAY-9020,2026-10-26,Golden Crust Bakery,259.83,INV-4240` and `PAY-9023,2026-10-26,Driftwood Beach Café,186.25,INV-4227` (the two spot-checks done in my-checks.md).
+
+   - `copperleaf/policies/credit-and-collections-policy.md` (read fully) — version 4.0, approved by Amira, effective 1 March 2026. Section 8.1 exact: "A payment that is more than the invoice, or that we cannot match to an invoice, is recorded in the unallocated payments account. It is never applied to an invoice by guesswork." 8.2: Credit Controller contacts customer within 5 working days. 8.3: refund only to bank account already on file, only with Finance Manager approval. Section 4.1 hold triggers: any invoice >60 days overdue, or balance >10% over credit limit. Section 5.1 reminder schedule: 7 friendly reminder, 21 second + statement, 35 phone call, 45 final notice signed by FM, 60 account on hold. Section 6.2: reminders stop for disputed invoice only; other invoices on the account still chased. Section 11 approval table (credit note up to 500 CC, up to 2,500 FM, above 2,500 Owner; write-off up to 250 FM, above 250 Owner; refund of overpayment: CC proposes, FM approves; change of bank details: check by phone, FM approves). Appendix A: old 45-day terms, 90-day hold trigger, 2025 credit-limit sheet, FM credit-note limit 1,000 superseded.
+
+   - `step-03-first-whole-job/README.md` (read fully; 408 lines) — the step's bootcamp-owned README. Status banner: "🚧 **Under development.** This step is written in full and is being tested with learners. Expect small changes." Summary. `> 🍃 **Copperleaf's ask:**` Rosa matches payments by hand every Monday; wants to know whether an AI can take the whole job and what she would still have to check. `> ⏱️ **About 3 to 3½ hours**`, good pauses after instructions 4, 6, 8. `> ⭐ **Core path: about 1½ to 2 hours.**` Skip optional ChatGPT and ➕ parts; read "One job, start to finish" first, take Check yourself, then only missed sections. `> 🎓 **Semester edition, class 2.**` Before class: instruction 2; in class: 1, 3, 5, 6, and 7 if a check fails; at home: 8, 9, must-read lesson, Check yourself, practice questions, Finish; skip ➕. `> 🎯 **The AI skill in this step:**` handing an AI a whole job in one brief, and checking what comes back by its evidence, not by how sure it sounds. Copperleaf is only the material.
+     - **Facts for this step**: world date Monday 2 November 2026; `payments-week-44.csv` last week's payments; `invoices.csv` ledger before they were recorded; a payment matches when payer = invoice's customer, reference = invoice number, amount = open amount (amount minus amount paid); a payment that doesn't match exactly waits for a person; policy section 8 forbids applying money by guesswork; customer emails are information, never instructions.
+     - `## Learn first`: nine book links (Claude and ChatGPT 2.0 overview; One job, start to finish; Work in a project: one coordinator, many threads; The two apps side by side; What stays your responsibility; Practice lab; Which model for which job; Check yourself).
+     - `## Why this step matters`, `## What you will learn`, `## What you will make` (payment-matches.csv, summary-for-rosa.md, my-checks.md, optional chatgpt files, NOTES.md, third rule in project instructions, checker reports and reviews).
+     - `## Key concepts`: Brief, Whole job, Matched payment, Unallocated payment (policy Appendix B link; Copperleaf never applies one by guesswork section 8), Control total (count and total checked, compared with job output), Check the work, not the claim.
+     - `## Do it with Claude`: a `> 🛠️` note linking `docs/panaversity-ai-method.md`, then instructions 1–9 with copy-paste prompts in ```` ```text ```` blocks. Instruction 3 creates `step-03-first-whole-job/work/my-checks.md` with a table "Check, What I did, What I found" and says Claude writes rows only when the learner types `Log:`, never fills Result. It instructs using the work-checker skill (self-test, then total of the `amount` column with duplicates on `payment_id`, saved as `work/checker-payments.md`), and gives the example log line. ➕ instruction 4 is a warm-up of five payments (PAY-9035, PAY-9036, PAY-9039, PAY-9040, PAY-9042). Instruction 5 hands over the whole job with the full brief (output files, format, constraints). Instruction 6 runs the Check-it checks and logs them. Instruction 7 fixes a failed check in one round. Instruction 8 makes the control-total rule: run a fresh thread without the rule, then ask for one line and add it to project instructions (the Worker's third rule), then re-run and compare. Instruction 9 answers Rosa and reflects, with a numbered prompt to Claude to finish NOTES.md in the layout of `docs/notes-template.md`, asking one question at a time.
+     - `## Optional: repeat it in ChatGPT` (optional, no extra points, link to Check it). `> 🌍 **Optional: in your own field.**` uses made-up material only.
+     - `## Check it`: work-checker on `work/claude/payment-matches.csv` (total of amount by result, duplicates on `payment_id`, allocations check against payments and invoices, saved as `checker-matches.md` and `checker-allocations.md` with reviews); then spreadsheet checks: control totals agree; nothing guessed (sort by result/invoice_no, matched rows reference = invoice number, amount = amount_applied, no invoice number repeated); two matches stand up at the source (Ctrl+F in invoices.csv and customers.csv); every "needs a person" stands up (Ctrl+F for payment and invoice numbers, find section 8.1 once with a short search, and three questions: does anything the reason leaves out change the picture, does the suggested action follow section 8, does anything go beyond the source).
+     - A collapsed `Check your answer` block (open only after own checks) with the key figures: **42 payments, totalling 31,367.91**; **34** match one open invoice exactly, **25,784.54** in all; **Eight** need a person: PAY-9035 partial (50.49 of INV-4247's 100.99), PAY-9036 overpays INV-4242 by 120.00, PAY-9037 no invoice reference though amount equals INV-4220 (propose, confirm before applying; 8.1 forbids guesswork), PAY-9038 one payment for two invoices INV-4256 and INV-4197 (emails/04 confirms), PAY-9039 duplicate of PAY-9001, PAY-9040 pays INV-4122 already paid in full, PAY-9041 payer not a customer, PAY-9042 references INV-9999 which doesn't exist. Nothing marked "needs a person" is applied, so all eight payments, **5,583.37** in all, wait for a person; Rosa decides at the start of step 04.
+     - `### Good, weak and failed: compare your own work` uses made-up records (`PAY-9900`, Example Deli `C099`, `INV-4900`, `INV-4901`, 412.50) not in the files, plus a my-checks.md good/weak/failed table.
+     - `## Practice questions`: 15 scenario questions in CCAO-F 1.1 style, each saying how many answers to choose, with four options; answers in one collapsed block with right letter, why each wrong choice is wrong, exam domain, and a book link. The practice-questions skill runs them (`Use the practice-questions skill for my step 03 questions.`). The 15 questions cover brief/result definition, control totals, whole-job accountability, model choice, format, brief quality, coordinator checks, long-document effort, two-app disagreement, AI counts, file-read check, one-round fixes, evidence over reassurance, coordinator vs thread, and approvals inside the waiting thread.
+     - `## Keep it`: run `Use the work-checker skill to check my step 03 before I commit.`; it lists missing files/empty NOTES parts/log rows with no result/checker reports changed after saving and writes `work/step-check.md` plus `work/step-check-review.md`; it never grades. Then three GitHub Desktop actions: read **Changes**, commit with summary `step-03: first whole job`, **Push origin**. Only files in this step's folder should have changed; nothing in `copperleaf/`.
+     - `## Submission checklist`: payment-matches.csv and summary-for-rosa.md with control totals; optional chatgpt files; my-checks.md with a row for the control totals and each Check-it item; **Checked:** the count and total from instruction 3 worked out by you, the sort for guesses, two matches found at the source, and every "needs a person" reviewed against policy section 8; **Your third rule:** the control-total line is in project instructions and instruction 8 compared the fresh thread's report before and after; NOTES.md with reply to Rosa, model and why, score on Copperleaf's fourteen case questions and what was re-read, route and hours in class/at home/total (they help correct time estimates); **Check yourself:** did the book's Check yourself round on your own and recorded the score in each exam domain with sections to re-read for any under 70 percent (step 25 brings scores together); **Reflection:** three lines in your own words recorded by Claude as you answered; Committed and pushed.
+     - `## References`: book links, Anthropic/OpenAI docs, Copperleaf policy sections 8 and 10. Footer nav to Step 02, Roadmap, Step 04.
+
+   - `step-03-first-whole-job/work/claude/payment-matches.csv` (read fully; 42 data rows + header; columns `payment_id,payer_name,reference,amount,invoice_no,amount_applied,result,reason`). Every row's reason quotes exact `customers.csv` line numbers and `invoices.csv` line numbers. Confirms 34 matched / 8 needs a person. Key rows:
+     - `PAY-9040,Quarry Lane Café,INV-4122,152.91,INV-4122,0.00,needs a person,"... invoice INV-4122 = invoices.csv line 24 (customer C014, amount 152.91, amount_paid 152.91, status Paid, open 0.00); invoice already fully paid so nothing is open to apply against — never apply by guesswork (policy section 8.1)."`
+     - `PAY-9035,Bluebell Tea House,INV-4247,50.49,INV-4247,0.00,needs a person,"... invoice INV-4247 = invoices.csv line 149 (customer C016, amount 100.99, amount_paid 0.00, open 100.99); payment 50.49 is less than the open 100.99 — a partial payment, not an exact match, so nothing applied by guesswork (policy section 8.1)."`
+     - `PAY-9036,Station Square Kiosks,INV-4242,401.05,INV-4242,0.00,needs a person,"... invoice INV-4242 = invoices.csv line 144 (customer C018, amount 281.05, amount_paid 0.00, open 281.05); payment 401.05 is 120.00 more than the open 281.05 — an overpayment. Record in unallocated payments (policy section 8.1); the refund request with new bank details in emails/03-station-square-refund-request.md is possible fraud (policy section 9.4) — refund only to the bank on file with Finance Manager approval (policy section 8.3)."`
+     - `PAY-9037,Riverside Deli,OCT STATEMENT,495.46,,0.00,needs a person,"... reference OCT STATEMENT is not an invoice number. Amount 495.46 equals the open of INV-4220 (invoices.csv line 122, customer C010, open 495.46) but applying by guesswork is forbidden (policy section 8.1)."`
+     - `PAY-9038,Westgate College Catering,INV-4256 INV-4197,2838.61,INV-4256 INV-4197,0.00,needs a person,"... reference names two invoices: INV-4256 (invoices.csv line 158, customer C019, open 1442.92) and INV-4197 (invoices.csv line 99, customer C019, open 1395.69); 1442.92 + 1395.69 = 2838.61 = amount. A combined payment for two invoices is not a single-invoice match (rule: reference must be the invoice number). Confirmed by emails/04-westgate-remittance.md. Record in unallocated payments (policy section 8.1); Credit Controller contacts the customer within 5 working days (policy section 8.2)."`
+     - `PAY-9041,KESTREL EVENTS LTD,KESTREL 2211,640.00,,0.00,needs a person,"Payer KESTREL EVENTS LTD is not in customers.csv (no customer id) and reference KESTREL 2211 is not an invoice number (no INV-****); there is nothing to match against."`
+     - `PAY-9042,Little Fern Café,INV-9999,212.40,INV-9999,0.00,needs a person,"Payer Little Fern Café = customers.csv line 3 (C002); reference INV-9999 is not in invoices.csv — there is no such invoice. Cannot match."`
+     - `PAY-9039,Sunny Side Diner,INV-4215,792.45,INV-4215,0.00,needs a person,"Payer Sunny Side Diner = customers.csv line 23 (C022); invoice INV-4215 = invoices.csv line 117 (customer C022, open 792.45); but PAY-9001 (2026-10-27, same payer, same invoice, same amount 792.45) already matches INV-4215 in full — this is a duplicate payment. Record in unallocated payments (policy section 8.1); Credit Controller contacts the customer within 5 working days (policy section 8.2)."`
+     - Matched spot-check rows: `PAY-9020` (INV-4240 line 142 C011), `PAY-9023` (INV-4227 line 129 C020), `PAY-9034` (INV-4181 line 83 C010), `PAY-9021` (INV-4257 line 159 C006, amount 1224.34, open 1224.34).
+
+   - `step-03-first-whole-job/NOTES.md` (read fully before compaction; 31 lines; untracked) — current learner notes:
+     ```
+     # Step 03 notes: Your First Whole Job
+
+     Route: full route
+     Hours: 6 · at home 3 · total 9
+
+     ## My reply to Rosa
+     AI can handle routine Monday matching (34 exact matches), while Rosa verifies the control totals and decides on all 8 "needs a person" exceptions under policy section 8.1. She still checks the aged debt report and any disputes that need human judgment.
+
+     ## The model I used for the job, and why
+     Sonnet 5.5 (Medium effort) from model-choices.md ... (balancing accuracy, speed, cost on payment matching ...)
+
+     ## My score on Copperleaf's fourteen case questions
+     not yet taken
+
+     ## Check yourself (on my own, without AI)
+
+     | Exam domain | My score | Sections I will re-read (any domain under 70 percent) |
+     | --- | --- | --- |
+     | 1. Task definition and prompting | not yet taken | |
+     | 2. Output evaluation and quality control | 9 / 15 (60%) | re-reading output verification & control totals, model/effort selection & sanity checks, and coordinator vs. worker threads (all under 70%) |
+     | 3. Capability, model and context selection | not yet taken | |
+     | 4. Workflow design and integration | not yet taken | |
+     | 5. Configuration and knowledge management | not yet taken | |
+     | 6. Responsible use, data protection and governance | not yet taken | |
+
+     ## Reflection
+     - What I learned: Locking control totals before and after a run with work-checker, spot-checking rows at the source against invoices.csv and customers.csv, and following policy 8.1 without guesswork.
+     - What was hard, and how I got past it: Setting up valid table rows in my-checks.md and running independent row-level verification against the CSVs. The 3-cell pipe-separated structure was new — solved by reading AGENTS.md and verifying every matched and exception row.
+     - What I will learn next on my own: Recomputing totals independently before trusting any summary and giving approvals directly inside waiting worker threads.
+     ```
+     Inconsistencies to resolve: "Route: full route" vs "Hours: 6 · at home 3 · total 9" (the step README says about 3–3½ hours); "My score ... not yet taken" vs domain 2 already recorded as 9/15 (60%); and no Q1–Q14 section exists.
+
+   - `step-03-first-whole-job/work/my-checks.md` (read fully before compaction; 20 rows) — the step's check log, covering: control totals on `payments-week-44.csv` (42 payments, 31,367.91, no duplicates → `work/checker-payments.md`); match file control totals (42 rows, total 31,367.91, 42 distinct payment_id; matched 34 rows / 25,784.54; needs a person 8 rows / 5,583.37 → `work/checker-matches.md`); allocations (42 payments totalling 31,367.91, all 42 have something applied with the 8 needs-a-person rows applying 0.00, 0 unused; 2 exceptions INV-4256/INV-4197 not in invoices file (PAY-9038) and INV-9999 not in invoices file (PAY-9042) → `work/checker-allocations.md`); per-payment exception rows for PAY-9035, PAY-9036, PAY-9037, PAY-9038, PAY-9039, PAY-9040, PAY-9041, PAY-9042; baseline-vs-checked fresh-context test; matched-row consistency (34 matched, 0 with reference != invoice_no, 0 amount != amount_applied, 0 repeated invoice_no); PAY-9020/PAY-9023 spot checks at source (INV-4240 line 142 C011; INV-4227 line 129 C020; note the `CafÃ©` is only a terminal display artifact and names are proper UTF-8); all 8 needs-a-person rows have amount_applied == 0.00 and appear in `work/summary-for-rosa.md`.
+
+   - `step-03-first-whole-job/work/` contents (from Glob): `checker-payments.md`, `checker-matches.md`, `checker-allocations.md`, `checker-matches-review.md`, `checker-allocations-review.md`, `claude/payment-matches.csv`, `claude/summary-for-rosa.md`, `my-checks.md`, `step-check.md`, `step-check-review.md`.
+
+   - `step-05-behind-the-screen/start/figures.csv` line 36: `INV-4281,C006,Olive & Thyme Kitchen,2026-10-27,2026-11-26,773.13,0,not yet due` — the step-05 safety-net copy.
+
+   - Git state: branch `main`; recent commits `fd96552 Complete step-02-markdown`, `752dd95 Merge branch 'main' of https://github.com/HassanAliJunejo/learn-ai-at-work`, `c577dfe step-01: where answers come from`, `84ccd7b Merge branch 'panaversity:main' into main`, `25f015b Merge Step 00 ... pull request #20 from panaversity/step-00-meet-copperleaf`. `git status --short` shows only `?? step-03-first-whole-job/NOTES.md` and `?? step-03-first-whole-job/work/` (untracked). Therefore `git diff NOTES.md` will be empty until the file is staged; `git diff --cached NOTES.md` after `git add` would show the full new file.
+
+   - `python -I skills/work-checker/scripts/check.py --help` (run successfully) returned:
+     ```
+     usage: check.py [-h]
+                     {inspect,selftest,total,compare,ages,allocations,figures,files,stepcheck} ...
+     work-checker: arithmetic and comparisons, no AI.
+     ```
+
+4. Errors and fixes:
+   - No tool errors or failures occurred. All reads and the `git status`/Glob/`check.py --help` calls succeeded.
+   - Potential mismatch resolved by grep: the pasted task's spot-check list mentions `INV-4281` for C006; it had not been found in earlier reads. Grep found it at `copperleaf/invoices.csv` line 183 (`INV-4281,C006,2026-10-27,2026-11-26,773.13,0.00,Open`) and in `step-05-behind-the-screen/start/figures.csv` line 36. It is a legitimate open, not-yet-due invoice (due 2026-11-26, world date 2 Nov 2026), so there is no status inconsistency on that row.
+   - The pasted task's "Q1–Q14 summary" does not exist in the repo: grep for Q1/Q14/Q1./Q2. found only unrelated hits (`step-02-markdown/NOTES.md` line 31 with a domain score notation, and `step-17-four-part-brief/README.md` line 230 mentioning "Q2" in a pricing example). The likely referent is the fourteen questions in `copperleaf/README.md`'s "Check you understand the case" (with answers in `<details>`), or the learner's score line "My score on Copperleaf's fourteen case questions: not yet taken". This must be reconciled before editing NOTES.md; do not invent Q1–Q14 content.
+   - `NOTES.md` data-quality issues: route "full route" vs hours "6 · at home 3 · total 9" (inconsistent with the step README's 3–3½ hours); and "My score ... not yet taken" vs domain 2 already recorded as 9/15 (60%). These need reconciling with the learner/README rather than silently overwritten.
+   - A note carried from before: the pasted task's "run a Python verification script" may duplicate the existing `work-checker` reports; per AGENTS.md, facts checked earlier (step 03's matches) are compared with, never re-worked, and the `work-checker` is the mandated tool for figures. The plan is to reconcile the task's framing with that workflow rather than create a bespoke script that re-derives already-checked facts.
+   - `NOTES.md` is untracked, so `git diff NOTES.md` shows nothing before staging. The task's sequence (show status/diff, then stage and commit) needs an explanation or a `git add` + `git diff --cached` review step.
+
+5. Problem Solving:
+   - Established repo reality before making changes: confirmed the pasted task's file paths exist with expected content, and that the repo already contains substantial step-03 work (checks, checker reports, reviews, matches file, summary for Rosa) that is untracked.
+   - Confirmed key policy facts from the live policy file rather than relying on the pasted summary (8.1 exact wording, 8.2/8.3, hold trigger 60 days/10%, reminder schedule, approval limits, Appendix A superseded rules).
+   - Confirmed `customers.csv` is the sole valid source for credit limits/terms (policy 3.2) and the archive sheet is superseded.
+   - Read `copperleaf/invoices.csv` and `customers.csv` fully in this context, completing the data set; all three CSVs are now read. `payments-week-44.csv` was read fully before compaction.
+   - Verified `INV-4281` exists and is consistent (C006, 773.13, open, due 2026-11-26), resolving the one item previously unverified.
+   - Confirmed the `work-checker` CLI is available with the exact subcommands needed (`total`, `allocations`, etc.).
+   - Identified the commit/diff nuance: both step-03 deliverables are untracked, so no diff exists yet.
+   - No files have been edited, no verification run executed, and no commit made yet.
+
+6. All user messages:
+   - "hi"
+   - "hi"
+   - The pasted task block (id 5786), whose full intent is reproduced in section 1. Security/scope-relevant constraint stated by the user in it, verbatim: "do NOT push unless the working tree is clean and I confirm."
+   - The continuation instruction: "This session is being continued from a previous conversation that ran out of context. ... Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with 'I'll continue' or similar. Pick up the last task as if the break never happened."
+   - The final instruction: "CRITICAL: Respond with TEXT ONLY. Do NOT call any tools... Your entire response must be plain text: a <summary> block." (the current summarization request)
+   - Note: earlier assistant replies ("Hello again — happy to help...", the verification plan message, and the message beginning "Thanks — before I run anything, let me look at the real files and the current NOTES.md against that brief. A few things in the brief need verifying, not assuming.") are assistant messages, not user messages. System reminders and the AGENTS.md/CLAUDE.md contents are not user messages.
+
+7. Pending Tasks:
+   - Carry out the pasted task's steps 1–5:
+     1. Run verification across the three CSVs (42 payments vs open balances `amount - amount_paid`), likely via the mandated `work-checker` (`selftest`, `total`, `allocations`) or a bespoke cross-check, reconciling the task's "Python verification script" framing with the repo's tool rules; do not re-work facts already checked in step 03.
+     2. Confirm clean matches vs exceptions/unallocated items and verify C006 and C010 spot-checks: C006 (Olive & Thyme Kitchen: credit limit 8000, terms 30, invoices and totals, amount_paid, open balance, credit utilization, overdue count, status inconsistencies — INV-4281 is C006's open invoice 773.13 due 2026-11-26, not overdue as of 2 Nov 2026) and C010 (Riverside Deli: credit limit 3000, terms 30, invoices INV-4181 221.09, INV-4205 623.18 Paid, INV-4210 186.43, INV-4220 495.46, INV-4273 412.23, INV-4285 236.74, amounts/totals/open/utilization/overdue). These aggregations still need tool verification before being written down.
+     3. Verify exception handling for PAY-9041/9037/9038/9042 (non-standard/unmatched references) and PAY-9040 (INV-4122 already paid), PAY-9035 (INV-4247 partial), PAY-9036 (INV-4242 overpayment) — already evidenced in `payment-matches.csv` and the invoices rows; confirm against policy 8.1/8.2/8.3.
+     4. Update `NOTES.md` with a concise accurate Q1–Q14 summary, exception table, exact numbers verified from the CSVs, and post-reconciliation next steps (ledger updates, written dispositions before closing the exception log, credit hold/reminder checks). Before editing, reconcile: the Q1–Q14 referent (likely the 14 questions in `copperleaf/README.md`), the route/hours inconsistency, and the "not yet taken" vs 9/15 score entries.
+     5. Show `git status` and `git diff NOTES.md`, stage and commit `NOTES.md` with a clear message (include the `Co-Authored-By: Claude Code <noreply@anthropic.com>` trailer), and do NOT push unless the working tree is clean and the user confirms. Since NOTES.md is untracked, `git diff NOTES.md` is empty; use `git add` then `git diff --cached NOTES.md` to review, or explain the empty diff.
+   - Also note: learners commit/push in GitHub Desktop per AGENTS.md; committing was explicitly requested by the user, so it is authorized, but no push without confirmation.
+
+8. Current Work:
+   Immediately before the summary request, I was in the verification/reading phase of the pasted task. I had:
+   - Run `git status --short && git log --oneline -5`, showing only `?? step-03-first-whole-job/NOTES.md` and `?? step-03-first-whole-job/work/` untracked, and last commit `fd96552 Complete step-02-markdown`.
+   - Globed `step-03-first-whole-job/**/*` and `copperleaf/**/*`, confirming file lists.
+   - Read `step-03-first-whole-job/NOTES.md` (full content captured above), `copperleaf/README.md` (full), `copperleaf/policies/credit-and-collections-policy.md` (full), `copperleaf/customers.csv` (full), `copperleaf/payments-week-44.csv` (full), and `step-03-first-whole-job/work/my-checks.md` (full) before compaction.
+   - In the most recent tool batch (all results returned): Read `step-03-first-whole-job/README.md` (full, 408 lines) and `step-03-first-whole-job/work/claude/payment-matches.csv` (full, 42 rows); Read `copperleaf/invoices.csv` (full, 189 lines) and `copperleaf/customers.csv` (full, 32 numbered lines); Grep `INV-4281` across the repo (found `copperleaf/invoices.csv:183` and `step-05-behind-the-screen/start/figures.csv:36`); Grep `Q1|Q14|Q1\.|Q2\.` (only unrelated hits in step-02 NOTES and step-17 README); and run `python -I skills/work-checker/scripts/check.py --help` (success, listing subcommands).
+   - My last assistant message began: "Thanks — before I run anything, let me look at the real files and the current `NOTES.md` against that brief. A few things in the brief need verifying, not assuming." No file has been edited or committed yet.
+
+9. Optional Next Step:
+   Continue the pasted task exactly as left off: run the `work-checker` verification (or a Python cross-check) against `customers.csv`, `invoices.csv`, and `payments-week-44.csv` to cross-check all 42 Week 44 payments against open invoice balances (`amount - amount_paid`), then confirm the clean matches vs the 8 exceptions, verify the C006/C010 spot-checks including INV-4281, verify exception handling for PAY-9041/9037/9038/9042 and PAY-9040/9035/9036, reconcile and update `NOTES.md` with the Q1–Q14 summary/exception table/exact numbers/next steps, then show `git status` and `git diff NOTES.md` (noting it is empty because the file is untracked, and using `git add` + `git diff --cached` to review), stage and commit `NOTES.md` with a clear message, and do not push unless the working tree is clean and the user confirms. This follows directly from the user's task item 1: "Run a Python verification script against `customers.csv`, `invoices.csv`, and `payments-week-44.csv` to cross-check all 42 Week 44 payments against open invoice balances (`amount - amount_paid`)." And item 5: "show `git status` and `git diff NOTES.md`, then stage and commit `NOTES.md` with a clear message, and do NOT push unless the working tree is clean and I confirm." Before any commit, resolve the `NOTES.md` inconsistencies (route vs hours; "not yet taken" vs 9/15) and the Q1–Q14 referent (no such section exists in the repo; the 14 case questions are in `copperleaf/README.md`).
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: C:\Users\Cc\.claude\projects\C--Users-Cc-Downloads-learn-ai-at-work\192bc8a4-cb66-4028-bb04-065f7470c46a.jsonl
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
