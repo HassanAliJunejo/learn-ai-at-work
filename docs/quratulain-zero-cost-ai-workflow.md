@@ -115,7 +115,7 @@ Nothing you type leaves your computer, and after the download it works without i
 
 **What it can and can't do.** OpenCode works on files. It can summarise reports, draft emails and memos, clean CSV data, compare documents, and make Word, Excel and PowerPoint files you open yourself or upload to Google Drive to edit as Docs, Sheets or Slides. It has no artifacts and no documents that update in the chat. Claude's free plan has both (artifacts, and Claude's own Docs, Sheets and Slides, per [Claude plans](https://claude.com/pricing)), so for this bootcamp's chats, the free plans of Claude and ChatGPT stay the main route.
 
-**How free compares with a paid model.** Claude Opus 5.5, the paid comparison, costs $4 per million input tokens and $20 per million output tokens ([Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)). On the vendors' own tests, the free hosted model comes close on much everyday work and the paid model still leads on long, hard tasks. Don't trust any table on its own: give a new model a job you have already done, whose right answer you know, and check its work against Copperleaf's files.
+**How free compares with a paid model.** Claude Opus 5.6, the paid comparison, costs $4 per million input tokens and $20 per million output tokens ([Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)). On the vendors' own tests, the free hosted model comes close on much everyday work and the paid model still leads on long, hard tasks. Don't trust any table on its own: give a new model a job you have already done, whose right answer you know, and check its work against Copperleaf's files.
 
 ## Set up your free AI safely
 
