@@ -35,7 +35,7 @@
 
 - `work/ladder.md`: Copperleaf's receivables jobs placed on the ladder, each with what it would need to move up
 - `work/briefs/`: five short briefs, one per job, each with its result (your checks go in `work/my-checks.md`)
-- `work/where-it-lives.md`: where each job ran and where each result is kept, checked the next day
+- `work/where-it-lives.md`: where each job ran, what it could reach, what left your computer and where each result is kept, checked the next day
 - `work/hand-off.md`: one task handed off to run on its own, and what came back
 - `work/announcement-for-amira.md`: one product announcement read with the book's four questions
 - `NOTES.md`: how the two apps compared (if you did the optional ChatGPT part), and your answer to Amira's question

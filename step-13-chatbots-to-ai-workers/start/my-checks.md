@@ -10,6 +10,6 @@ The checks this step asks for, in order. When you type `Log:` in your Step 13 th
 | 3. Brief 3: the week's edges (2 and 6 November, part paid) | | |
 | 3. Brief 4: the payment against the invoices in the email | | |
 | 3. Brief 5: every figure in the note is a checked result | | |
-| ➕ 4. Where each result lives | | |
+| ➕ 4. Where each job ran and where its result lives | | |
 | 5. The handed-off run's control totals against brief 3 | | |
 | ➕ 6. How many claims the announcement makes | | |

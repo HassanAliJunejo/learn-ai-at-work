@@ -26,7 +26,7 @@ Read these in [The AI Agent Factory](https://agentfactory.panaversity.org/) befo
 
 - [1.1 The ladder of interaction](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/ladder-of-interaction/): the ladder you place Copperleaf's jobs on.
 - [1.2 The same text box, a different destination](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/same-text-box/): why one request can be a chat, a task or a role.
-- [1.3 Where the work runs](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/where-the-work-runs/): where each job runs, and where its results are kept.
+- [1.3 Where the work runs](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/where-the-work-runs/): what a tool call is, where it runs, and what that place decides about a job.
 - [1.4 Continuity, execution and persistence](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/continuity-execution-persistence/): what separates a chat from a worker.
 - [1.5 Hand off a task in your own app](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/both-ai-vendors/): the hand-off you do in this step.
 - [1.6 The paradigm and the products](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/paradigm-and-products/): reading a product announcement for Amira.
@@ -43,7 +43,7 @@ Amira's question is the right one. Some of Copperleaf's work is ready to hand of
 
 - The four rungs of the ladder, and why each rung up needs more control.
 - Continuity, execution and persistence: what each means and why a manager keeps them apart.
-- Where each job runs, and where its result is kept.
+- Where each job runs, what that place decides, and where its result is kept.
 - How to hand a task off so it runs without you, and check what survived.
 - Four questions to ask of any product announcement.
 
@@ -51,7 +51,7 @@ Amira's question is the right one. Some of Copperleaf's work is ready to hand of
 
 - `work/ladder.md`: Copperleaf's receivables jobs placed on the ladder, each with what it would need to move up
 - `work/briefs/`: five short briefs, one per job, each with its result (your checks go in `work/my-checks.md`)
-- `work/where-it-lives.md`: where each job ran and where each result is kept, checked the next day
+- `work/where-it-lives.md`: where each job ran, what it could reach, what left your computer and where each result is kept, checked the next day
 - `work/hand-off.md`: one task handed off to run on its own, and what came back
 - `work/announcement-for-amira.md`: one product announcement read with the book's four questions
 - `NOTES.md`: how the two apps compared (if you did the optional ChatGPT part), and your answer to Amira's question
@@ -61,6 +61,8 @@ Amira's question is the right one. Some of Copperleaf's work is ready to hand of
 
 - **Ladder of interaction:** search, chat, task and AI Worker: four rungs, each doing more and needing more control.
 - **Continuity:** whether work carries on across time, beyond one conversation.
+- **Tool call:** the model's request for an action, such as opening a file, which a piece of software carries out.
+- **Agent loop:** one tool call after another, where each result helps the AI choose the next step, until the loop stops.
 - **Execution environment:** where the work actually runs: your computer, or a borrowed desk in the cloud.
 - **Persistence:** where a result is kept so that it is still there later.
 - **Hand-off:** giving a task to the app to run on its own, and coming back for the result.
@@ -133,11 +135,13 @@ A check prompt is the AI marking its own work, so then check each result yoursel
 - **Brief 4:** Ctrl+F the payment in `payments-week-44.csv` and each invoice number in the email. Do the invoice amounts add up to the payment, to the cent?
 - **Brief 5:** every figure in the note is one of the four results you just checked, and nothing else.
 
-**➕ 4. Where does each result live?** Paste:
+**➕ 4. Where did each job run, and where does its result live?** Paste:
 
 ```text
-Make step-13-chatbots-to-ai-workers/work/where-it-lives.md: for each of the five briefs, where the work ran (this computer, or somewhere else) and where its result is kept now (a file in my folder, only in this chat, or a download). Say what would be lost if I deleted this thread.
+Make step-13-chatbots-to-ai-workers/work/where-it-lives.md: for each of the five briefs, where the work ran (this computer, or somewhere else), what it could reach there, whose account or permission it used, what left my computer, and where its result is kept now (a file in my folder, only in this chat, or a download). Where you can't tell, write "not sure" instead of guessing. Say what would be lost if I deleted this thread.
 ```
+
+Check one row yourself against [What does the place decide?](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/where-the-work-runs/#what-does-the-place-decide) in lesson 1.3. A file can stay in your folder while what Claude read from it still goes to the model in the cloud. Does the row say so?
 
 Tomorrow, in the main chat, ask the coordinator for a fresh thread ([how](../step-00-readiness-check/README.md#a-thread-in-your-project-and-its-name)) and give it only `What did we find in the five briefs yesterday?` Then check what survived: the files, or the chat? Back in your Step 13 thread, `Log:` what you found.
 
@@ -204,7 +208,7 @@ For the briefs with one right answer: the credit limits in `customers.csv` add u
 
 ## Practice questions
 
-> 📝 **Practice in the CCAO-F 1.1 style.** Eleven short work scenarios, written like the exam's: each says how many answers to choose. Work through them with the [practice-questions skill](../docs/practice-questions.md): type `Use the practice-questions skill for my step 13 questions.` in your step's thread. It shows one question at a time, waits for your answer, then tells you whether it is right, why the right answer is right and, if you chose another, why yours isn't. Choose on your own, in about two minutes each, without asking for help. (Or answer all eleven on paper and check them against the answers at the end.) Want more? Type `Use the practice-questions skill for the book's questions for step 13.`: it runs the *Check yourself* quizzes of the lessons in Learn first, with the book's answers. After those, `Use the practice-questions skill to write 10 more questions for step 13.`: Claude writes them on this step's topics, checks them with code, then takes you through them the same way. They are practice written for this bootcamp, not the exam's own questions, and they aren't graded. If you miss one, read the section it names.
+> 📝 **Practice in the CCAO-F 1.1 style.** Twelve short work scenarios, written like the exam's: each says how many answers to choose. Work through them with the [practice-questions skill](../docs/practice-questions.md): type `Use the practice-questions skill for my step 13 questions.` in your step's thread. It shows one question at a time, waits for your answer, then tells you whether it is right, why the right answer is right and, if you chose another, why yours isn't. Choose on your own, in about two minutes each, without asking for help. (Or answer all twelve on paper and check them against the answers at the end.) Want more? Type `Use the practice-questions skill for the book's questions for step 13.`: it runs the *Check yourself* quizzes of the lessons in Learn first, with the book's answers. After those, `Use the practice-questions skill to write 10 more questions for step 13.`: Claude writes them on this step's topics, checks them with code, then takes you through them the same way. They are practice written for this bootcamp, not the exam's own questions, and they aren't graded. If you miss one, read the section it names.
 
 **1.** A team wants Claude to reconcile a bank statement every week, keep a record of what it found, and pick up next week where it left off. What is this asking for? *Choose one.*
 
@@ -283,10 +287,17 @@ For the briefs with one right answer: the credit limits in `customers.csv` add u
 - **C.** Execution: the task should have run on one machine that stays on
 - **D.** All three, because clearing a machine resets the worker and its results
 
+**12.** A property agency connects a folder on its office computer to Claude and asks for a summary of 40 leases. The manager says, "Nothing leaves the building, because the files stay on our computer." What is the best reply? *Choose one.*
+
+- **A.** That is right, because a connected folder is only ever read on the computer it is on
+- **B.** That is right, as long as the conversation is deleted once the summary is finished
+- **C.** What Claude reads usually goes to the model in the cloud, so check that is allowed
+- **D.** Every file in the folder is copied to the cloud for good, so never connect a folder
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all eleven</summary>
+<summary>Open the answers only after you have answered all twelve</summary>
 
 **1. A.** Recurring work that carries on needs continuity, somewhere to run and somewhere to keep results. A single query (B) keeps nothing, a bigger context window (C) still ends with the chat, and a saved prompt (D) carries instructions but not last week's findings. *Domain 4: Workflow Design and Integration. Read:* [1.4 Continuity, execution and persistence](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/continuity-execution-persistence/)
 
@@ -298,7 +309,7 @@ For the briefs with one right answer: the credit limits in `customers.csv` add u
 
 **5. D.** The ladder runs search, chat, task, then AI Worker: the worker holds an ongoing role. The task (A) is one job a person starts, and chat (B) and search (C) are lower rungs. *Domain 4: Workflow Design and Integration. Read:* [1.1 The ladder of interaction](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/ladder-of-interaction/)
 
-**6. B.** Cloud runs need results saved somewhere lasting. The laptop is off (A), the job's workspace is cleared when it ends (C), and memory (D) isn't a file store. *Domain 4: Workflow Design and Integration. Read:* [1.3 Where the work runs](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/where-the-work-runs/)
+**6. B.** Cloud runs need results saved somewhere lasting. The laptop is off (A), the job's workspace is cleared when it ends (C), and memory (D) isn't a file store. *Domain 4: Workflow Design and Integration. Read:* [1.4 Continuity, execution and persistence](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/continuity-execution-persistence/)
 
 **7. A, D.** Read announcements by execution, persistence and control. Benchmarks (B) and adoption (C) don't tell you how to manage it. *Domain 3: Capability, Model, and Context Selection. Read:* [1.6 The paradigm and the products](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/paradigm-and-products/)
 
@@ -309,6 +320,8 @@ For the briefs with one right answer: the credit limits in `customers.csv` add u
 **10. A.** A worker holds a role with limits and an owner. Tools (B), the model (C) and schedules or approved jobs (D) don't define a worker. *Domain 4: Workflow Design and Integration. Read:* [1.1 The ladder of interaction](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/ladder-of-interaction/)
 
 **11. B.** Persistence is where results are kept so you can get them back, and that is what failed. The worker is still the same worker next week, so continuity held (A), a temporary machine is normal (C), and the three ideas change independently (D). *Domain 4: Workflow Design and Integration. Read:* [1.4 Continuity, execution and persistence](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/continuity-execution-persistence/)
+
+**12. C.** Even when a file stays on your computer, what the AI reads from it usually goes to the model in the cloud, so ask whether that is allowed for these leases. Where the file is kept doesn't settle it (A), deleting the conversation later doesn't undo what was sent (B), and connecting a folder doesn't copy every file for good (D). *Domain 6: Responsible Use, Data Protection, and Governance. Read:* [1.3 Where the work runs](https://agentfactory.panaversity.org/ai-worker-paradigm/from-chatbots-to-ai-workers/where-the-work-runs/)
 
 </details>
 

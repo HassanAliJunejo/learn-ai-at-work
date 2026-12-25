@@ -31,7 +31,7 @@ Most importantly, the classes teach a progression that goes far beyond ordinary 
 
 Classes 1 to 6 take you from understanding AI to delegating work and verifying it; classes 7 to 10 to designing an AI Worker; classes 11 and 12 to governing and managing one. The README's [six stages](../README.md#beyond-ai-literacy-the-six-stages) table shows which steps practise each.
 
-The exam practice is still extensive. Every step from 1 to 27 ends with **10 to 17 scenario-based multiple-choice questions** in the CCAO-F 1.1 style, 347 in all, each with an explanation of why every wrong choice is wrong. After class 13, steps 25 to 27 add the book's sample exams and the bootcamp's two full 70-question mocks. You prepare for the exam by doing the work, and the questions show you whether you can.
+The exam practice is still extensive. Every step from 1 to 27 ends with **10 to 17 scenario-based multiple-choice questions** in the CCAO-F 1.1 style, 350 in all, each with an explanation of why every wrong choice is wrong. After class 13, steps 25 to 27 add the book's sample exams and the bootcamp's two full 70-question mocks. You prepare for the exam by doing the work, and the questions show you whether you can.
 
 **Which exam?** PCAO-F is Panaversity's certification for this material. Anthropic's CCAO-F is currently open only to people who work at an organization in its Claude Partner Network, so many students book PCAO-F; step 25 explains both.
 
@@ -298,7 +298,7 @@ The CCAO-F 1.1 exam spreads its questions over six domains:
 | 5. Configuration and knowledge management | 15% |
 | 6. Responsible use, data protection and governance | 17% |
 
-**Every step has practice questions: do them at home.** Steps 1 to 27 each end with 10 to 17 scenario questions in this style, 347 in all, enough to cover what the step teaches. After finishing a step's work, answer each one on your own, in about two minutes, before you see its answer: in the chat tab, `Practice questions for step 5.` runs them one at a time and explains each answer after you give it (or answer all on paper, then open the answers at the end of the section). Each answer says why every wrong choice is wrong, which exam domain it tests, and which book section to re-read for a miss. The practice questions aren't graded, but they are the cheapest way to build exam speed. They sit beside the book's Check yourself round, which is graded.
+**Every step has practice questions: do them at home.** Steps 1 to 27 each end with 10 to 17 scenario questions in this style, 350 in all, enough to cover what the step teaches. After finishing a step's work, answer each one on your own, in about two minutes, before you see its answer: in the chat tab, `Practice questions for step 5.` runs them one at a time and explains each answer after you give it (or answer all on paper, then open the answers at the end of the section). Each answer says why every wrong choice is wrong, which exam domain it tests, and which book section to re-read for a miss. The practice questions aren't graded, but they are the cheapest way to build exam speed. They sit beside the book's Check yourself round, which is graded.
 
 **No class time goes to practice questions:** they are home work, in the practice-questions skill (`Practice questions for class 4.`). The timed sittings come at home too: the Basic Concepts sample exam after class 6 (step 12), then, after class 13, the full sample exam and the bootcamp's two 70-question mocks, Mock A and Mock B, in the optional classes 14 and 15 or at home.
 

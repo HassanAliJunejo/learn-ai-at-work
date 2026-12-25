@@ -108,6 +108,8 @@ You set it up once, in [Step 00](../step-00-readiness-check/README.md), Part A, 
 5. **Brief Claude in the project's main chat;** its coordinator starts a thread for each step's work.
 6. **Optional: repeat the job in ChatGPT.** We recommend doing all the work in Claude. If you want practice in a second app, ChatGPT doesn't work on your folder, so you attach the files and save its result into `work/` yourself.
 
+**Your computer or the cloud? Choose by the job.** Work in the folder on your computer when you want more control: you can watch the work as it happens, stop it and correct it. That suits most steps here, because you are learning the work as you do it. Use the cloud project from step 7 for a job that can run on its own in the background, such as that step's overnight job, when you have a way to check the result and the files may be stored there. Either way, you read the changes before they join your work.
+
 **The method outlasts the tools.** These are the tools we use as of November 2026. If one changes, keep the role and swap the tool.
 
 | Role | Our tool today |
