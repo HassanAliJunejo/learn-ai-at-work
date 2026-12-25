@@ -1,0 +1,41 @@
+customer,invoice_date,due_date,amount_open,days_overdue,age_band
+Harbourline Hotels Group,2026-07-23,2026-08-22,1414.76,72,61-90
+Harbourline Hotels Group,2026-08-06,2026-09-05,1115.12,58,31-60
+Harbourline Hotels Group,2026-08-26,2026-09-25,2583.78,38,31-60
+Pocket Espresso Bar,2026-08-27,2026-09-26,210.07,37,31-60
+Brickyard Bistro,2026-08-31,2026-09-30,1084.06,,Disputed
+Pocket Espresso Bar,2026-09-04,2026-10-04,129.15,29,1-30
+Harbourline Hotels Group,2026-09-04,2026-10-04,2852.39,29,1-30
+Seven Bridges Hostel,2026-09-14,2026-10-14,341.14,19,1-30
+Riverside Deli,2026-09-16,2026-10-16,495.46,17,1-30
+Maple Court Care Home,2026-09-17,2026-10-17,1487.44,16,1-30
+Westgate College Catering,2026-09-18,2026-10-18,3037.99,15,1-30
+Westgate College Catering,2026-09-24,2026-10-24,941.00,9,1-30
+Fig & Honey Patisserie,2026-09-25,2026-10-25,187.61,8,1-30
+Morning Tide Coffee,2026-09-28,2026-10-28,202.72,5,1-30
+Harbourline Hotels Group,2026-09-28,2026-10-28,2245.74,5,1-30
+Fig & Honey Patisserie,2026-10-01,2026-10-31,521.27,2,1-30
+Bluebell Tea House,2026-10-05,2026-11-04,50.50,0,Not yet due
+Corner Cup Coffee Co.,2026-10-07,2026-11-06,818.52,0,Not yet due
+The Lantern Room,2026-10-13,2026-11-12,1245.69,0,Not yet due
+Station Square Kiosks,2026-10-15,2026-11-14,474.49,0,Not yet due
+Westgate College Catering,2026-10-16,2026-11-15,720.54,0,Not yet due
+Ember Grill House,2026-10-19,2026-11-18,471.09,0,Not yet due
+Morning Tide Coffee,2026-10-19,2026-11-18,429.66,0,Not yet due
+Station Square Kiosks,2026-10-20,2026-11-19,522.36,0,Not yet due
+Little Fern Café,2026-10-20,2026-11-19,431.80,0,Not yet due
+The Lantern Room,2026-10-21,2026-11-20,1614.43,0,Not yet due
+Riverside Deli,2026-10-21,2026-11-20,412.23,0,Not yet due
+Morning Tide Coffee,2026-10-22,2026-11-21,537.74,0,Not yet due
+Saltmarsh Inn,2026-10-22,2026-11-21,2157.01,0,Not yet due
+Peppercorn Noodle Bar,2026-10-23,2026-11-22,596.28,0,Not yet due
+Quarry Lane Café,2026-10-26,2026-11-25,208.04,0,Not yet due
+Fig & Honey Patisserie,2026-10-26,2026-11-25,607.15,0,Not yet due
+The Lantern Room,2026-10-26,2026-11-25,1974.83,0,Not yet due
+Maple Court Care Home,2026-10-27,2026-11-26,930.40,0,Not yet due
+Olive & Thyme Kitchen,2026-10-27,2026-11-26,773.13,0,Not yet due
+The Lantern Room,2026-10-28,2026-11-27,360.92,0,Not yet due
+Brickyard Bistro,2026-10-28,2026-11-27,796.19,0,Not yet due
+The Lantern Room,2026-10-29,2026-11-28,1289.04,0,Not yet due
+Riverside Deli,2026-10-30,2026-11-29,236.74,0,Not yet due
+Morning Tide Coffee,2026-10-30,2026-11-29,369.77,0,Not yet due
